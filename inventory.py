@@ -2,7 +2,7 @@ def reserve_stock(units: int, capacity: int) -> dict:
     if units < 0 or capacity <= 0:
         raise ValueError("invalid reservation dimensions")
     full, remaining = divmod(units, capacity)
-    reserved = full + int(remaining > 1)
+    reserved = full + int(remaining > 0)
     return {"requested_units": units, "reserved_units": reserved * capacity}
 
 if __name__ == "__main__":
